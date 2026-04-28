@@ -1,0 +1,6 @@
+date,campaign,ad_type,asin,spend,sales,orders,clicks,impressions,acos,roas
+2026-04-27,SP - Simply Gum - Auto,SP,TBD,25.00,100.00,8,90,12000,0.25,4.0
+2026-04-27,SP - Simply Gum - Brand Defense,SP,TBD,18.00,140.00,12,70,6000,0.13,7.78
+2026-04-27,SP - Simply Gum - Category Terms,SP,TBD,40.00,80.00,7,130,18000,0.50,2.0
+2026-04-27,DSP - Remarketing,DSP,TBD,50.00,180.00,12,140,50000,0.28,3.6
+2026-04-27,DSP - Prospecting,DSP,TBD,90.00,120.00,8,220,140000,0.75,1.33

@@ -1,0 +1,39 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*secret*
+*token*
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local output and caches
+.cache/
+tmp/
+temp/
+logs/
+*.log
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.vs/
+
+# Amazon Ads exports that may contain business-sensitive data
+exports/
+reports/
+raw-data/

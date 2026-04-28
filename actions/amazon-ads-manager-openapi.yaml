@@ -1,0 +1,338 @@
+openapi: 3.1.0
+info:
+  title: Amazon Ads Manager API
+  version: 0.1.0
+  description: >
+    Secure backend for the Amazon Ads Manager Custom GPT. Version 1 is read-only
+    plus draft recommendations. Live write actions should stay disabled until
+    approval controls are tested.
+servers:
+  - url: https://YOUR-BACKEND-DOMAIN.example.com
+paths:
+  /health:
+    get:
+      operationId: healthCheck
+      summary: Check whether the backend is online.
+      responses:
+        "200":
+          description: Backend status.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  version:
+                    type: string
+  /snapshot:
+    get:
+      operationId: getAccountSnapshot
+      summary: Get a fast combined Amazon Ads snapshot for Simply Gum.
+      parameters:
+        - name: start_date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: profile_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Combined Sponsored Products and DSP snapshot.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountSnapshot"
+  /sponsored-products/search-terms:
+    get:
+      operationId: getSponsoredProductsSearchTerms
+      summary: Get Sponsored Products search term performance.
+      parameters:
+        - name: start_date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: profile_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Search term rows.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  rows:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/SearchTermRow"
+  /sponsored-products/campaigns:
+    get:
+      operationId: getSponsoredProductsCampaigns
+      summary: Get Sponsored Products campaign performance.
+      parameters:
+        - name: start_date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: profile_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Campaign rows.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  rows:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CampaignRow"
+  /dsp/report:
+    get:
+      operationId: getDspReport
+      summary: Get DSP order, line item, and audience performance.
+      parameters:
+        - name: start_date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: advertiser_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: DSP report rows.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  rows:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/DspRow"
+  /drafts/sponsored-products-optimization:
+    post:
+      operationId: draftSponsoredProductsOptimization
+      summary: Create draft Sponsored Products optimization actions without executing them.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                start_date:
+                  type: string
+                  format: date
+                end_date:
+                  type: string
+                  format: date
+                goal:
+                  type: string
+                  description: Plain English goal, such as reduce wasted spend or grow sales.
+              required:
+                - start_date
+                - end_date
+                - goal
+      responses:
+        "200":
+          description: Draft actions only.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  draft_actions:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/DraftAction"
+  /drafts/dsp-optimization:
+    post:
+      operationId: draftDspOptimization
+      summary: Create draft DSP optimization actions without executing them.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                start_date:
+                  type: string
+                  format: date
+                end_date:
+                  type: string
+                  format: date
+                goal:
+                  type: string
+              required:
+                - start_date
+                - end_date
+                - goal
+      responses:
+        "200":
+          description: Draft actions only.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  draft_actions:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/DraftAction"
+components:
+  schemas:
+    AccountSnapshot:
+      type: object
+      properties:
+        date_range:
+          type: string
+        sponsored_products:
+          type: object
+          additionalProperties: true
+        dsp:
+          type: object
+          additionalProperties: true
+        budget_watchouts:
+          type: array
+          items:
+            type: string
+        inventory_watchouts:
+          type: array
+          items:
+            type: string
+    CampaignRow:
+      type: object
+      properties:
+        campaign_id:
+          type: string
+        campaign_name:
+          type: string
+        spend:
+          type: number
+        sales:
+          type: number
+        orders:
+          type: integer
+        clicks:
+          type: integer
+        impressions:
+          type: integer
+        acos:
+          type: number
+        roas:
+          type: number
+    SearchTermRow:
+      type: object
+      properties:
+        campaign_name:
+          type: string
+        ad_group_name:
+          type: string
+        search_term:
+          type: string
+        spend:
+          type: number
+        sales:
+          type: number
+        orders:
+          type: integer
+        clicks:
+          type: integer
+        impressions:
+          type: integer
+        acos:
+          type: number
+        roas:
+          type: number
+    DspRow:
+      type: object
+      properties:
+        advertiser_id:
+          type: string
+        order_name:
+          type: string
+        line_item_name:
+          type: string
+        audience_name:
+          type: string
+        spend:
+          type: number
+        sales:
+          type: number
+        roas:
+          type: number
+        impressions:
+          type: integer
+        clicks:
+          type: integer
+        reach:
+          type: integer
+        frequency:
+          type: number
+    DraftAction:
+      type: object
+      properties:
+        action:
+          type: string
+        ad_type:
+          type: string
+        object_name:
+          type: string
+        current_setting:
+          type: string
+        proposed_setting:
+          type: string
+        reason:
+          type: string
+        risk:
+          type: string
+        rollback:
+          type: string
