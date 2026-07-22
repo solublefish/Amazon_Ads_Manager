@@ -9,7 +9,7 @@ This project is the cheap, fast version of the Amazon Ads tool:
 - **Amazon connection**: GPT Actions calling your own small secure backend, which then calls Amazon Ads API or Amazon's official Ads MCP/API when access is approved.
 - **Ad types**: Sponsored Products and Amazon DSP.
 - **Brand**: Simply Gum.
-- **Project location**: `C:\Ads Manager`
+- **Project location**: `C:\VBA_Exports\Ads Manager`
 - **Data/context source**: `C:\VBA_Exports`
 - **GitHub repo**: https://github.com/solublefish/Amazon_Ads_Manager
 
